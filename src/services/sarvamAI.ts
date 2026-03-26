@@ -1,4 +1,4 @@
-const SARVAM_API_KEY = "sk_h52hbuo5_TeIQGa1LURhtYtTcNAFxDJZF";
+const SARVAM_API_KEY: string = "sk_h52hbuo5_TeIQGa1LURhtYtTcNAFxDJZF";
 
 export interface AIRequestPayload {
   message: string;
