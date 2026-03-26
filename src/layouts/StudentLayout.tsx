@@ -59,9 +59,9 @@ const SidebarItem: React.FC<{
     className={({ isActive }) =>
       `relative flex items-center gap-3 px-3 py-2 rounded-xl transition-all duration-[120ms] ease-[cubic-bezier(0.4,0,0.2,1)] group text-sm font-medium
          ${isActive
-          ? 'bg-brand-dark1/10 text-brand-dark1 shadow-inner border-l-[3px] border-brand-dark1 dark:border-[#7C3AED]'
-          : 'text-gray-500 hover:bg-gray-100/80 hover:text-gray-800 dark:text-[var(--text-secondary)] dark:hover:bg-transparent dark:hover:text-[var(--text-primary)]'
-        }
+        ? 'bg-brand-dark1/10 text-brand-dark1 shadow-inner border-l-[3px] border-brand-dark1 dark:border-[#7C3AED]'
+        : 'text-gray-500 hover:bg-gray-100/80 hover:text-gray-800 dark:text-[var(--text-secondary)] dark:hover:bg-transparent dark:hover:text-[var(--text-primary)]'
+      }
        ${collapsed ? 'justify-center' : ''}
        active:scale-[0.98]
       `
@@ -249,13 +249,13 @@ const StudentLayout: React.FC = () => {
           </div>
           <div className="relative z-10 max-w-7xl mx-auto">
             <AnimatePresence mode="wait">
-                <motion.div
-                  key={location.pathname}
-                  initial={{ opacity: 0, transform: 'translateY(6px)' }}
-                  animate={{ opacity: 1, transform: 'translateY(0)' }}
-                  exit={{ opacity: 0, transform: 'translateY(-6px)' }}
-                  transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
-                >
+              <motion.div
+                key={location.pathname}
+                initial={{ opacity: 0, transform: 'translateY(6px)' }}
+                animate={{ opacity: 1, transform: 'translateY(0)' }}
+                exit={{ opacity: 0, transform: 'translateY(-6px)' }}
+                transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
+              >
                 <Outlet />
               </motion.div>
             </AnimatePresence>

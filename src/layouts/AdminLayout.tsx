@@ -74,9 +74,9 @@ const SidebarItem: React.FC<{
     className={({ isActive }) =>
       `relative flex items-center gap-3 px-3 py-2 rounded-xl transition-all duration-150 group text-sm font-medium
        ${isActive
-         ? 'bg-violet-600/15 text-violet-400'
-         : 'text-[#8B8BA0] hover:bg-white/5 hover:text-white'
-       }
+        ? 'bg-violet-600/15 text-violet-400'
+        : 'text-[#8B8BA0] hover:bg-white/5 hover:text-white'
+      }
        ${!expanded ? 'justify-center' : ''}
        active:scale-[0.98]
       `
