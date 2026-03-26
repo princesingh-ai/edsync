@@ -1,0 +1,497 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-dark1: #39004B;
+  --color-brand-dark2: #60017C;
+
+  --color-supporting-bright: #8F00FC;
+  --color-supporting-medium: #6001A8;
+  --color-supporting-light: #9758C7;
+
+  --color-neutral-black: #000000;
+  --color-neutral-darkGrey: #292A2E;
+  --color-neutral-lightGrey: #DCDCDC;
+  --color-neutral-offWhite: #F7F7F7;
+  --color-neutral-white: #FFFFFF;
+
+  /* Global Motion System */
+  --duration-fast: 120ms;
+  --duration-standard: 250ms;
+  --duration-large: 350ms;
+  --ease-premium: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── LIGHT THEME TOKENS (default) ─────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg-primary: #F6F7FB;
+  --bg-secondary: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --input-bg: #F0F1F7;
+  --surface-raised: #ECEDF5;
+
+  /* Borders */
+  --border-color: #E6E7EF;
+  --border-subtle: #EDEFF7;
+
+  /* Text */
+  --text-primary: #111827;
+  --text-secondary: #6B7280;
+  --text-muted: #9CA3AF;
+  --text-dim: #C8CDD9;
+
+  /* Layout chrome */
+  --sidebar-bg: #F1F2F8;
+  --topbar-bg: rgba(255, 255, 255, 0.92);
+  --sidebar-border: #E6E7EF;
+
+  /* Card depth */
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.05);
+  --card-border: 1px solid var(--border-color);
+  --sidebar-shadow: 2px 0 8px rgba(0, 0, 0, 0.06);
+
+  /* Theme toggle speed */
+  --theme-transition: 180ms ease;
+}
+
+/* ─── DARK THEME TOKENS ─────────────────────────────────────────────────────── */
+/* ─── DARK THEME TOKENS ─────────────────────────────────────────────────────── */
+.dark {
+  /* Backgrounds */
+  --bg-primary: #0B0B0F;
+  --bg-secondary: #111118;
+  --card-bg: #16161F;
+  --input-bg: #111118;
+  --surface-raised: #1C1C26;
+  --bg-elevated: #20202C;
+
+  /* Borders */
+  --border-color: #262636;
+  --border-subtle: #1F1F2E;
+  /* Updated subtle border for internal dividers */
+
+  /* Text */
+  --text-primary: #F5F5F7;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --text-dim: #3E3E52;
+
+  /* Layout chrome */
+  --sidebar-bg: #0A0A0D;
+  /* Sidebar background must be darker than cards */
+  --topbar-bg: #0B0B0F;
+  --sidebar-border: #1F1F2E;
+  /* Subtle right divider */
+
+  /* Card depth */
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  /* Updated standard card shadow */
+  --card-border: 1px solid var(--border-color);
+  --sidebar-shadow: none;
+}
+
+
+/* ─── SMOOTH THEME TRANSITIONS ──────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition),
+    color var(--theme-transition),
+    box-shadow var(--theme-transition);
+}
+
+/* Disable transition during initial load */
+.no-transitions * {
+  transition: none !important;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  /* ── DARK MODE: Tailwind class overrides ─────────────────────────────────── */
+  /* These remap common Tailwind utility classes used in Student/Teacher/Parent portals */
+
+  /* Page & layout backgrounds */
+  .dark .bg-neutral-offWhite {
+    background-color: var(--bg-primary) !important;
+  }
+
+  .dark .bg-white {
+    background-color: var(--card-bg) !important;
+  }
+
+  .dark .bg-gray-50 {
+    background-color: var(--bg-secondary) !important;
+  }
+
+  .dark .bg-gray-100 {
+    background-color: var(--surface-raised) !important;
+  }
+
+  .dark .bg-gray-100\/80 {
+    background-color: color-mix(in srgb, var(--surface-raised) 80%, transparent) !important;
+  }
+
+  /* Text colors */
+  .dark .text-gray-900 {
+    color: var(--text-primary) !important;
+  }
+
+  .dark .text-gray-800 {
+    color: var(--text-primary) !important;
+  }
+
+  .dark .text-gray-700 {
+    color: #E4E4E7 !important;
+  }
+
+  .dark .text-gray-600 {
+    color: var(--text-secondary) !important;
+  }
+
+  .dark .text-gray-500 {
+    color: var(--text-secondary) !important;
+  }
+
+  .dark .text-gray-400 {
+    color: #71717A !important;
+  }
+
+  /* Borders */
+  .dark .border-gray-100 {
+    border-color: var(--border-subtle) !important;
+  }
+
+  .dark .border-gray-200 {
+    border-color: var(--border-color) !important;
+  }
+
+  /* Hover states */
+  .dark .hover\:bg-gray-100:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+  }
+
+  .dark .hover\:bg-gray-100\/80:hover {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+  }
+
+  .dark .hover\:text-gray-800:hover {
+    color: var(--text-primary) !important;
+  }
+
+  /* Shadow adjustments */
+  .dark .shadow-xl {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6) !important;
+  }
+
+  .dark .shadow-sm {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  /* Active nav item backgrounds */
+  .dark .bg-brand-dark1\/10 {
+    background-color: rgba(124, 58, 237, 0.12) !important;
+  }
+
+  /* Active list row backgrounds */
+  .dark .bg-purple-50\/50,
+  .dark .bg-indigo-50\/50,
+  .dark .bg-purple-50 {
+    background-color: rgba(124, 58, 237, 0.08) !important;
+  }
+
+  /* Sidebar global icon overrides */
+  .dark .admin-sidebar svg,
+  .dark nav svg {
+    color: #8B8BA3;
+    transition: color var(--theme-transition);
+  }
+
+  .dark .admin-sidebar a:hover svg,
+  .dark nav a:hover svg {
+    color: #E4E4E7 !important;
+  }
+
+  .dark .admin-sidebar a.bg-brand-dark1\/10 svg,
+  .dark nav a.bg-brand-dark1\/10 svg,
+  .dark .admin-sidebar a.bg-purple-500\/10 svg,
+  .dark nav a.bg-purple-500\/10 svg {
+    color: #7C3AED !important;
+  }
+
+  /* Recharts dark mode overrides via Tailwind layer */
+  .dark .recharts-cartesian-grid-horizontal line,
+  .dark .recharts-cartesian-grid-vertical line {
+    stroke: var(--border-subtle) !important;
+  }
+
+  .dark .recharts-text {
+    fill: var(--text-secondary) !important;
+  }
+}
+
+/* ─── GLOBAL DARK MODE SAAS OVERRIDES ───────────────────────────────────────── */
+/* Primary Buttons */
+.dark .bg-brand-dark1,
+.dark .bg-purple-600 {
+  background: linear-gradient(to right, #7C3AED, #4F46E5) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+}
+
+.dark .hover\:bg-brand-dark2:hover,
+.dark .hover\:bg-purple-700:hover {
+  background: linear-gradient(to right, #6D28D9, #4338CA) !important;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3) !important;
+  transform: translateY(-1px);
+}
+
+/* Secondary Buttons */
+.dark button.bg-white,
+.dark button.bg-gray-50,
+.dark .bg-white.border {
+  background-color: var(--card-bg) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark button.bg-white:hover,
+.dark button.bg-gray-50:hover,
+.dark .bg-white.border:hover {
+  background-color: var(--surface-raised) !important;
+  transform: translateY(-1px);
+}
+
+/* Text on dark backgrounds (button text) */
+.dark button.text-gray-600,
+.dark button.text-gray-500 {
+  color: var(--text-primary) !important;
+}
+
+/* Recharts Tooltips */
+.dark .recharts-default-tooltip {
+  background-color: var(--bg-elevated) !important;
+  border-color: var(--border-color) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+.dark .recharts-tooltip-item-name,
+.dark .recharts-tooltip-item-value,
+.dark .recharts-default-tooltip .recharts-tooltip-label {
+  color: var(--text-primary) !important;
+}
+
+/* Unified inputs */
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark select,
+.dark textarea {
+  background-color: var(--input-bg) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark input::placeholder,
+.dark select::placeholder,
+.dark textarea::placeholder {
+  color: var(--text-muted) !important;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #7C3AED !important;
+}
+
+/* Unified Modals & Dropdowns */
+.dark .dropdown-menu,
+.dark .modal-content,
+.dark [role="dialog"],
+.dark .absolute.bg-white.shadow-lg,
+.dark .absolute.bg-white.shadow-xl {
+  background-color: var(--bg-elevated) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Unified Tables */
+.dark table {
+  background-color: var(--card-bg) !important;
+}
+
+.dark thead th {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark tbody tr {
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.dark tbody tr:hover {
+  background-color: var(--surface-raised) !important;
+}
+
+/* Unified Cards */
+.dark .card,
+.dark .rounded-2xl,
+.dark .rounded-xl,
+.dark .bg-white.shadow-sm {
+  background-color: var(--card-bg) !important;
+  box-shadow: var(--card-shadow) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* ─── ADMIN PORTAL: LIGHT MODE POLISH ───────────────────────────────────────── */
+/* Card depth — soft shadows replace heavy borders */
+:root:not(.dark) .admin-content .rounded-2xl {
+  box-shadow: var(--card-shadow);
+}
+
+:root:not(.dark) .admin-content .rounded-2xl:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.07);
+}
+
+/* Sidebar shadow in light mode */
+:root:not(.dark) .admin-sidebar {
+  box-shadow: var(--sidebar-shadow);
+}
+
+/* Admin sidebar nav items — light mode text & hover */
+:root:not(.dark) .admin-sidebar .hover\:bg-white\/5:hover {
+  background-color: rgba(0, 0, 0, 0.045) !important;
+}
+
+:root:not(.dark) .admin-sidebar .hover\:text-white:hover {
+  color: var(--text-primary) !important;
+}
+
+:root:not(.dark) .admin-sidebar nav a {
+  color: var(--text-secondary);
+}
+
+:root:not(.dark) .admin-sidebar nav a:hover {
+  color: var(--text-primary);
+}
+
+/* Admin topbar in light */
+:root:not(.dark) .admin-topbar {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Stat cards text override for light mode */
+:root:not(.dark) .admin-content .text-white {
+  color: var(--text-primary) !important;
+}
+
+:root:not(.dark) .admin-content .text-white.force-white {
+  color: #FFFFFF !important;
+}
+
+/* Table header text in light mode */
+:root:not(.dark) .admin-content thead th {
+  background: #F6F7FB;
+}
+
+:root:not(.dark) .admin-content table tr:hover {
+  background: rgba(0, 0, 0, 0.015) !important;
+}
+
+/* Sidebar collapse toggle & footer in light mode */
+:root:not(.dark) .admin-sidebar button {
+  color: var(--text-secondary);
+}
+
+:root:not(.dark) .admin-sidebar button:hover {
+  color: var(--text-primary);
+}
+
+/* Progress bars track in light mode */
+:root:not(.dark) .admin-content .rounded-full[style*="var(--border-color)"] {
+  background: #ECEDF5 !important;
+}
+
+
+@layer components {
+
+  /* Premium Card Interaction */
+  .card-interaction {
+    @apply transition-transform duration-250 ease-[var(--ease-premium)] will-change-transform;
+  }
+
+  .card-interaction:hover {
+    transform: translateY(-4px) scale(1.01);
+  }
+
+  /* Premium Button Interaction */
+  .btn-interaction {
+    @apply transition-all duration-120 ease-[var(--ease-premium)] active:scale-[0.98] hover:-translate-y-[1px];
+  }
+
+  /* GPU-Accelerated Sidebar Icon */
+  .sidebar-icon-interaction {
+    @apply transition-all duration-120 ease-[var(--ease-premium)];
+  }
+
+  .sidebar-icon-interaction:hover {
+    @apply scale-[1.05];
+  }
+
+  /* GPU-Accelerated Fade-In */
+  .animate-fade-in {
+    animation: fadeIn var(--duration-standard) var(--ease-premium) forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Scroll Performance Optimization */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.1) transparent;
+}
+
+.dark .custom-scrollbar {
+  scrollbar-color: #262636 #111118;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-track {
+  background: #111118;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #262636;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
