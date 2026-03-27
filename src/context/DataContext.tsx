@@ -78,7 +78,7 @@ export interface GlobalState {
 
 export interface DataContextType {
   state: GlobalState;
-  updateGrade: (course: string, type: 'midTerm'|'final'|'assignments', newScore: number) => void;
+  updateGrade: (course: string, type: 'midTerm' | 'final' | 'assignments', newScore: number) => void;
   markAttendance: (date: string, status: 'Present' | 'Absent' | 'Late' | 'Excused') => void;
 }
 
@@ -180,17 +180,17 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [state, setState] = useState<GlobalState>(initialState);
 
   // --- External Actions ---
-  
-  const updateGrade = (courseName: string, type: 'midTerm'|'final'|'assignments', newScore: number) => {
+
+  const updateGrade = (courseName: string, type: 'midTerm' | 'final' | 'assignments', newScore: number) => {
     setState(prevState => {
       const updatedGrades = prevState.grades.map(g => {
         if (g.course !== courseName) return g;
-        
+
         const updated = { ...g, [type]: newScore };
         // Recalculate total simply as average of the three components for proxy
         // Weighting: Mid=30%, Final=50%, Assign=20%
         const newTotal = Math.round((updated.midTerm * 0.3) + (updated.final * 0.5) + (updated.assignments * 0.2));
-        
+
         return {
           ...updated,
           total: newTotal,
@@ -214,16 +214,16 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const markAttendance = (date: string, status: 'Present' | 'Absent' | 'Late' | 'Excused') => {
     setState(prevState => {
       let overrides = { ...prevState.attendanceContext };
-      
+
       if (status === 'Absent' || status === 'Excused' || status === 'Late') {
         overrides.records = [
           { date, reason: 'Teacher Marked', status, type: 'Unknown' },
           ...prevState.attendanceContext.records
         ];
-        if(status === 'Absent') overrides.totalAbsences += 1;
-        if(status === 'Late') overrides.tardies += 1;
+        if (status === 'Absent') overrides.totalAbsences += 1;
+        if (status === 'Late') overrides.tardies += 1;
       }
-      
+
       return {
         ...prevState,
         attendanceContext: overrides

@@ -209,7 +209,7 @@ const StudentHome: React.FC = () => {
                   {todayClasses.length} classes
                 </span>
               </h2>
-              <button 
+              <button
                 onClick={() => navigate('/student/schedule')}
                 className="text-xs font-bold text-brand-dark1 flex items-center gap-1 hover:underline"
               >
@@ -238,11 +238,10 @@ const StudentHome: React.FC = () => {
                     </p>
                   </div>
                   {/* Badge */}
-                  <span className={`shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-lg ${
-                    cls.type === 'Online' ? 'bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-400' :
-                    cls.type === 'Lab' ? 'bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400' :
-                    'bg-purple-50 text-purple-700 dark:bg-[#7C3AED]/10 dark:text-[#7C3AED]'
-                  }`}>{cls.type}</span>
+                  <span className={`shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-lg ${cls.type === 'Online' ? 'bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-400' :
+                      cls.type === 'Lab' ? 'bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400' :
+                        'bg-purple-50 text-purple-700 dark:bg-[#7C3AED]/10 dark:text-[#7C3AED]'
+                    }`}>{cls.type}</span>
                   {/* Action */}
                   {cls.online ? (
                     <a href={cls.link} target="_blank" rel="noreferrer"
@@ -266,7 +265,7 @@ const StudentHome: React.FC = () => {
               <h2 className="text-sm font-bold text-gray-800 flex items-center gap-2">
                 <BookOpen size={15} className="text-brand-dark1" /> Continue Learning
               </h2>
-              <button 
+              <button
                 onClick={() => navigate('/student/courses')}
                 className="text-xs font-bold text-brand-dark1 flex items-center gap-1 hover:underline"
               >
@@ -390,7 +389,7 @@ const StudentHome: React.FC = () => {
               })}
             </div>
             <div className="px-5 py-3 border-t border-gray-50">
-              <button 
+              <button
                 onClick={() => navigate('/student/assignments')}
                 className="w-full text-xs font-bold text-brand-dark1 bg-purple-50 hover:bg-purple-100 rounded-lg py-1.5 transition-colors"
               >

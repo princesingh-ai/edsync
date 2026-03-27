@@ -29,32 +29,32 @@ const TODAY_CLASSES = [
 ];
 
 const ACTION_REQUIRED = [
-  { id: 1, icon: FileText,       title: '12 Assignments Pending',    sub: 'CS-301 Mid-term',          color: 'text-violet-600 bg-violet-50', action: 'Grade Now',  border: 'hover:border-violet-200', path: '/teacher/assignments' },
-  { id: 2, icon: BookOpen,       title: '3 Re-evaluation Requests',  sub: 'CS-302 Final',             color: 'text-sky-600 bg-sky-50',       action: 'Review',     border: 'hover:border-sky-200',    path: '/teacher/requests' },
-  { id: 3, icon: MessageSquare,  title: '8 Student Doubts',          sub: 'Across 3 courses',         color: 'text-emerald-600 bg-emerald-50', action: 'Reply',   border: 'hover:border-emerald-200', path: '/teacher/messages' },
-  { id: 4, icon: Megaphone,      title: '1 Pending Announcement',    sub: 'CS-304 deadline reminder', color: 'text-amber-600 bg-amber-50',   action: 'Publish',    border: 'hover:border-amber-200',  path: '/teacher/announcements' },
+  { id: 1, icon: FileText, title: '12 Assignments Pending', sub: 'CS-301 Mid-term', color: 'text-violet-600 bg-violet-50', action: 'Grade Now', border: 'hover:border-violet-200', path: '/teacher/assignments' },
+  { id: 2, icon: BookOpen, title: '3 Re-evaluation Requests', sub: 'CS-302 Final', color: 'text-sky-600 bg-sky-50', action: 'Review', border: 'hover:border-sky-200', path: '/teacher/requests' },
+  { id: 3, icon: MessageSquare, title: '8 Student Doubts', sub: 'Across 3 courses', color: 'text-emerald-600 bg-emerald-50', action: 'Reply', border: 'hover:border-emerald-200', path: '/teacher/messages' },
+  { id: 4, icon: Megaphone, title: '1 Pending Announcement', sub: 'CS-304 deadline reminder', color: 'text-amber-600 bg-amber-50', action: 'Publish', border: 'hover:border-amber-200', path: '/teacher/announcements' },
 ];
 
 const QUICK_TOOLS = [
-  { icon: UploadCloud,   label: 'Materials',  path: '/teacher/materials',     color: 'text-violet-600 bg-violet-50 group-hover:bg-violet-100' },
-  { icon: Megaphone,     label: 'Announce',   path: '/teacher/announcements', color: 'text-sky-600 bg-sky-50 group-hover:bg-sky-100'           },
-  { icon: MessageSquare, label: 'Messages',   path: '/teacher/messages',      color: 'text-emerald-600 bg-emerald-50 group-hover:bg-emerald-100' },
-  { icon: Users,         label: 'Students',   path: '/teacher/students',      color: 'text-amber-600 bg-amber-50 group-hover:bg-amber-100'      },
-  { icon: Calendar,      label: 'Schedule',   path: '/teacher/schedule',      color: 'text-rose-600 bg-rose-50 group-hover:bg-rose-100'         },
-  { icon: BarChart3,     label: 'Analytics',  path: '/teacher/analytics',     color: 'text-indigo-600 bg-indigo-50 group-hover:bg-indigo-100'   },
+  { icon: UploadCloud, label: 'Materials', path: '/teacher/materials', color: 'text-violet-600 bg-violet-50 group-hover:bg-violet-100' },
+  { icon: Megaphone, label: 'Announce', path: '/teacher/announcements', color: 'text-sky-600 bg-sky-50 group-hover:bg-sky-100' },
+  { icon: MessageSquare, label: 'Messages', path: '/teacher/messages', color: 'text-emerald-600 bg-emerald-50 group-hover:bg-emerald-100' },
+  { icon: Users, label: 'Students', path: '/teacher/students', color: 'text-amber-600 bg-amber-50 group-hover:bg-amber-100' },
+  { icon: Calendar, label: 'Schedule', path: '/teacher/schedule', color: 'text-rose-600 bg-rose-50 group-hover:bg-rose-100' },
+  { icon: BarChart3, label: 'Analytics', path: '/teacher/analytics', color: 'text-indigo-600 bg-indigo-50 group-hover:bg-indigo-100' },
 ];
 
 const STAT_CARDS = [
-  { label: 'Total Students',   value: '135',   icon: GraduationCap, color: 'text-violet-600 bg-violet-50' },
-  { label: 'Avg Attendance',   value: '87.4%', icon: TrendingUp,    color: 'text-emerald-600 bg-emerald-50' },
-  { label: 'Assignments Due',  value: '12',    icon: FileText,      color: 'text-amber-600 bg-amber-50'    },
-  { label: 'Class Rating',     value: '4.8★',  icon: Star,          color: 'text-sky-600 bg-sky-50'        },
+  { label: 'Total Students', value: '135', icon: GraduationCap, color: 'text-violet-600 bg-violet-50' },
+  { label: 'Avg Attendance', value: '87.4%', icon: TrendingUp, color: 'text-emerald-600 bg-emerald-50' },
+  { label: 'Assignments Due', value: '12', icon: FileText, color: 'text-amber-600 bg-amber-50' },
+  { label: 'Class Rating', value: '4.8★', icon: Star, color: 'text-sky-600 bg-sky-50' },
 ];
 
 const statusMeta: Record<string, { label: string; bg: string; dot: string; textColor: string }> = {
-  completed: { label: 'COMPLETED', bg: 'bg-gray-100',   dot: 'bg-gray-400',   textColor: 'text-gray-500'   },
-  next:      { label: 'UP NEXT',   bg: 'bg-violet-100', dot: 'bg-violet-500', textColor: 'text-violet-700' },
-  upcoming:  { label: 'UPCOMING',  bg: 'bg-sky-100',    dot: 'bg-sky-400',    textColor: 'text-sky-700'    },
+  completed: { label: 'COMPLETED', bg: 'bg-gray-100', dot: 'bg-gray-400', textColor: 'text-gray-500' },
+  next: { label: 'UP NEXT', bg: 'bg-violet-100', dot: 'bg-violet-500', textColor: 'text-violet-700' },
+  upcoming: { label: 'UPCOMING', bg: 'bg-sky-100', dot: 'bg-sky-400', textColor: 'text-sky-700' },
 };
 
 // ── CARD wrapper ──────────────────────────────────────────────────────────
@@ -78,14 +78,14 @@ const SectionHeader: React.FC<{ icon: React.ElementType; iconCls: string; title:
 const TeacherHome: React.FC = () => {
   const navigate = useNavigate();
   const [tasks, setTasks] = useState([
-    { id: 1, text: 'Grade CS-301 Midterm Papers',   done: false, priority: 'high',   due: 'Today'    },
-    { id: 2, text: 'Post week 4 reading materials', done: true,  priority: 'medium', due: 'Done'     },
-    { id: 3, text: 'Finalize project rubric',       done: false, priority: 'high',   due: 'Tomorrow' },
-    { id: 4, text: 'Reply to parent emails',        done: false, priority: 'low',    due: 'Fri'      },
-    { id: 5, text: 'Update CS-304 lecture slides',  done: false, priority: 'medium', due: 'Wed'      },
+    { id: 1, text: 'Grade CS-301 Midterm Papers', done: false, priority: 'high', due: 'Today' },
+    { id: 2, text: 'Post week 4 reading materials', done: true, priority: 'medium', due: 'Done' },
+    { id: 3, text: 'Finalize project rubric', done: false, priority: 'high', due: 'Tomorrow' },
+    { id: 4, text: 'Reply to parent emails', done: false, priority: 'low', due: 'Fri' },
+    { id: 5, text: 'Update CS-304 lecture slides', done: false, priority: 'medium', due: 'Wed' },
   ]);
   const [showAddTask, setShowAddTask] = useState(false);
-  const [newTask, setNewTask]         = useState('');
+  const [newTask, setNewTask] = useState('');
 
   const toggleTask = (id: number) => setTasks(ts => ts.map(t => t.id === id ? { ...t, done: !t.done } : t));
   const addTask = () => {
@@ -100,9 +100,9 @@ const TeacherHome: React.FC = () => {
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
 
   const priorityStyle = (p: string) =>
-    p === 'high'   ? 'bg-red-50 text-red-600 border-red-100'
-    : p === 'medium' ? 'bg-orange-50 text-orange-600 border-orange-100'
-    : 'bg-gray-100 text-gray-400 border-gray-100';
+    p === 'high' ? 'bg-red-50 text-red-600 border-red-100'
+      : p === 'medium' ? 'bg-orange-50 text-orange-600 border-orange-100'
+        : 'bg-gray-100 text-gray-400 border-gray-100';
 
   const fadeIn = (delay = 0) => ({
     initial: { opacity: 0, y: 8 },
@@ -154,7 +154,7 @@ const TeacherHome: React.FC = () => {
 
           {/* Right: actions */}
           <div className="flex flex-row lg:flex-col gap-2 shrink-0">
-            <button 
+            <button
               onClick={() => {
                 toast.promise(
                   new Promise(resolve => setTimeout(resolve, 800)),
@@ -164,7 +164,7 @@ const TeacherHome: React.FC = () => {
                     error: 'Failed to start class.'
                   }
                 ).then(() => navigate('/teacher/schedule'));
-              }} 
+              }}
               className="flex items-center gap-2 px-4 py-2 bg-white text-purple-800 font-bold text-xs rounded-lg shadow hover:shadow-md hover:-translate-y-0.5 transition-all duration-150"
             >
               <Play size={13} className="fill-purple-800" /> Start Class
@@ -303,11 +303,11 @@ const TeacherHome: React.FC = () => {
               <h2 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">Quick Actions</h2>
               <div className="flex flex-col gap-1.5">
                 {[
-                  { icon: ClipboardCheck, label: 'Mark Attendance',  sub: 'CS-302 Lab 2 — Next', primary: true, path: '/teacher/attendance' },
-                  { icon: UploadCloud,    label: 'Upload Material',  sub: 'Add to any course', path: '/teacher/materials' },
-                  { icon: FileText,       label: 'Create Assignment',sub: 'New task for students', path: '/teacher/assignments' },
-                  { icon: MessageSquare,  label: 'Message Class',    sub: 'Broadcast to class', path: '/teacher/messages' },
-                  { icon: Play,           label: 'Start Session',    sub: 'Launch virtual room', path: '/teacher/schedule' },
+                  { icon: ClipboardCheck, label: 'Mark Attendance', sub: 'CS-302 Lab 2 — Next', primary: true, path: '/teacher/attendance' },
+                  { icon: UploadCloud, label: 'Upload Material', sub: 'Add to any course', path: '/teacher/materials' },
+                  { icon: FileText, label: 'Create Assignment', sub: 'New task for students', path: '/teacher/assignments' },
+                  { icon: MessageSquare, label: 'Message Class', sub: 'Broadcast to class', path: '/teacher/messages' },
+                  { icon: Play, label: 'Start Session', sub: 'Launch virtual room', path: '/teacher/schedule' },
                 ].map((a, i) => (
                   <button key={i}
                     onClick={() => navigate(a.path)}

@@ -72,9 +72,9 @@ import { Toaster } from 'react-hot-toast';
 function App() {
   return (
     <ThemeProvider>
-      <Toaster 
-        position="top-right" 
-        toastOptions={{ 
+      <Toaster
+        position="top-right"
+        toastOptions={{
           className: 'dark:bg-[#1C1C26] dark:text-[#F5F5F7] dark:border dark:border-[#262636]',
           style: {
             borderRadius: '12px',
@@ -83,85 +83,85 @@ function App() {
             padding: '16px',
             boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
           }
-        }} 
+        }}
       />
       <DataProvider>
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<LoginPage />} />
-          
-          {/* Student Routes */}
-          <Route path="/student" element={<StudentLayout />}>
-            <Route index element={<Navigate to="/student/home" replace />} />
-            <Route path="home" element={<StudentHome />} />
-            <Route path="dashboard" element={<StudentDashboard />} />
-            <Route path="courses" element={<StudentCourses />} />
-            <Route path="messages" element={<StudentMessages />} />
-            <Route path="assignments" element={<StudentAssignments />} />
-            <Route path="schedule" element={<StudentSchedule />} />
-            <Route path="requests" element={<StudentRequests />} />
-            <Route path="results" element={<StudentResults />} />
-            <Route path="fees" element={<StudentFees />} />
-            <Route path="profile" element={<StudentProfile />} />
-            <Route path="doubt-solver" element={<StudentDoubtSolver />} />
-          </Route>
 
-          {/* Teacher Routes */}
-          <Route path="/teacher" element={<TeacherLayout />}>
-            <Route index element={<Navigate to="/teacher/home" replace />} />
-            <Route path="home" element={<TeacherHome />} />
-            <Route path="dashboard" element={<TeacherDashboard />} />
-            <Route path="courses" element={<TeacherCourses />} />
-            <Route path="students" element={<TeacherStudents />} />
-            <Route path="assignments" element={<TeacherAssignments />} />
-            <Route path="attendance" element={<TeacherAttendance />} />
-            <Route path="schedule" element={<TeacherSchedule />} />
-            <Route path="results" element={<TeacherResults />} />
-            <Route path="messages" element={<TeacherMessages />} />
-            <Route path="announcements" element={<TeacherAnnouncements />} />
-            <Route path="materials" element={<TeacherMaterials />} />
-            <Route path="analytics" element={<TeacherAnalytics />} />
-            <Route path="requests" element={<TeacherRequests />} />
-            <Route path="profile" element={<TeacherProfile />} />
-          </Route>
+            {/* Student Routes */}
+            <Route path="/student" element={<StudentLayout />}>
+              <Route index element={<Navigate to="/student/home" replace />} />
+              <Route path="home" element={<StudentHome />} />
+              <Route path="dashboard" element={<StudentDashboard />} />
+              <Route path="courses" element={<StudentCourses />} />
+              <Route path="messages" element={<StudentMessages />} />
+              <Route path="assignments" element={<StudentAssignments />} />
+              <Route path="schedule" element={<StudentSchedule />} />
+              <Route path="requests" element={<StudentRequests />} />
+              <Route path="results" element={<StudentResults />} />
+              <Route path="fees" element={<StudentFees />} />
+              <Route path="profile" element={<StudentProfile />} />
+              <Route path="doubt-solver" element={<StudentDoubtSolver />} />
+            </Route>
 
-          {/* Parent Routes */}
-          <Route path="/parent" element={<ParentLayout />}>
-            <Route index element={<Navigate to="/parent/dashboard" replace />} />
-            <Route path="home" element={<ParentHome />} />
-            <Route path="dashboard" element={<ParentDashboard />} />
-            <Route path="student-profile" element={<ParentStudentProfile />} />
-            <Route path="analytics" element={<ParentAnalytics />} />
-            <Route path="attendance" element={<ParentAttendance />} />
-            <Route path="assignments" element={<ParentAssignments />} />
-            <Route path="results" element={<ParentResults />} />
-            <Route path="schedule" element={<ParentSchedule />} />
-            <Route path="messages" element={<ParentMessages />} />
-            <Route path="announcements" element={<ParentAnnouncements />} />
-            <Route path="fees" element={<ParentFees />} />
-            <Route path="requests" element={<ParentRequests />} />
-            <Route path="profile" element={<ParentProfile />} />
-          </Route>
+            {/* Teacher Routes */}
+            <Route path="/teacher" element={<TeacherLayout />}>
+              <Route index element={<Navigate to="/teacher/home" replace />} />
+              <Route path="home" element={<TeacherHome />} />
+              <Route path="dashboard" element={<TeacherDashboard />} />
+              <Route path="courses" element={<TeacherCourses />} />
+              <Route path="students" element={<TeacherStudents />} />
+              <Route path="assignments" element={<TeacherAssignments />} />
+              <Route path="attendance" element={<TeacherAttendance />} />
+              <Route path="schedule" element={<TeacherSchedule />} />
+              <Route path="results" element={<TeacherResults />} />
+              <Route path="messages" element={<TeacherMessages />} />
+              <Route path="announcements" element={<TeacherAnnouncements />} />
+              <Route path="materials" element={<TeacherMaterials />} />
+              <Route path="analytics" element={<TeacherAnalytics />} />
+              <Route path="requests" element={<TeacherRequests />} />
+              <Route path="profile" element={<TeacherProfile />} />
+            </Route>
 
-          {/* Admin Routes */}
-          <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<Navigate to="/admin/dashboard" replace />} />
-            <Route path="dashboard" element={<AdminDashboard />} />
-            <Route path="users" element={<AdminUsers />} />
-            <Route path="students" element={<AdminStudents />} />
-            <Route path="teachers" element={<AdminTeachers />} />
-            <Route path="parents" element={<AdminParents />} />
-            <Route path="courses" element={<AdminCourses />} />
-            <Route path="departments" element={<AdminDepartments />} />
-            <Route path="schedule" element={<AdminSchedule />} />
-            <Route path="assignments" element={<AdminAssignments />} />
-            <Route path="announcements" element={<AdminAnnouncements />} />
-            <Route path="analytics" element={<AdminAnalytics />} />
-            <Route path="settings" element={<AdminSettings />} />
-            <Route path="billing" element={<AdminBilling />} />
-            <Route path="audit-logs" element={<AdminAuditLogs />} />
-          </Route>
-        </Routes>
+            {/* Parent Routes */}
+            <Route path="/parent" element={<ParentLayout />}>
+              <Route index element={<Navigate to="/parent/dashboard" replace />} />
+              <Route path="home" element={<ParentHome />} />
+              <Route path="dashboard" element={<ParentDashboard />} />
+              <Route path="student-profile" element={<ParentStudentProfile />} />
+              <Route path="analytics" element={<ParentAnalytics />} />
+              <Route path="attendance" element={<ParentAttendance />} />
+              <Route path="assignments" element={<ParentAssignments />} />
+              <Route path="results" element={<ParentResults />} />
+              <Route path="schedule" element={<ParentSchedule />} />
+              <Route path="messages" element={<ParentMessages />} />
+              <Route path="announcements" element={<ParentAnnouncements />} />
+              <Route path="fees" element={<ParentFees />} />
+              <Route path="requests" element={<ParentRequests />} />
+              <Route path="profile" element={<ParentProfile />} />
+            </Route>
+
+            {/* Admin Routes */}
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<Navigate to="/admin/dashboard" replace />} />
+              <Route path="dashboard" element={<AdminDashboard />} />
+              <Route path="users" element={<AdminUsers />} />
+              <Route path="students" element={<AdminStudents />} />
+              <Route path="teachers" element={<AdminTeachers />} />
+              <Route path="parents" element={<AdminParents />} />
+              <Route path="courses" element={<AdminCourses />} />
+              <Route path="departments" element={<AdminDepartments />} />
+              <Route path="schedule" element={<AdminSchedule />} />
+              <Route path="assignments" element={<AdminAssignments />} />
+              <Route path="announcements" element={<AdminAnnouncements />} />
+              <Route path="analytics" element={<AdminAnalytics />} />
+              <Route path="settings" element={<AdminSettings />} />
+              <Route path="billing" element={<AdminBilling />} />
+              <Route path="audit-logs" element={<AdminAuditLogs />} />
+            </Route>
+          </Routes>
         </BrowserRouter>
       </DataProvider>
     </ThemeProvider>

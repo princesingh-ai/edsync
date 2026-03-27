@@ -435,8 +435,8 @@ const LoginPage: React.FC = () => {
                     boxShadow: isLoading && isSelected
                       ? '0 0 0 3px rgba(124,58,237,0.14), 0 0 18px rgba(124,58,237,0.18)'
                       : isSelected
-                      ? '0 0 0 3px rgba(124,58,237,0.10), 0 4px 14px rgba(124,58,237,0.10)'
-                      : '0 1px 2px rgba(0,0,0,0.04)',
+                        ? '0 0 0 3px rgba(124,58,237,0.10), 0 4px 14px rgba(124,58,237,0.10)'
+                        : '0 1px 2px rgba(0,0,0,0.04)',
                     opacity: isLoading && !isSelected ? 0.5 : 1,
                   }}
                 >
